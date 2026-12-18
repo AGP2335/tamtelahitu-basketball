@@ -150,3 +150,15 @@ if (sw) {
     if (pilihan && pilihan !== document.documentElement.lang && !sw.hasAttribute('data-manual')) location.replace(sw.href);
   } catch (e) {}
 }
+
+// Video: pasang pemutar YouTube hanya setelah diketuk (halaman tetap ringan, tidak ada pelacakan sebelum diputar)
+$$('.vid').forEach(b => b.addEventListener('click', () => {
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+  f.title = b.getAttribute('aria-label');
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true;
+  b.querySelector('.thumb').replaceWith(f);
+  b.disabled = true;
+  f.focus();
+}));
