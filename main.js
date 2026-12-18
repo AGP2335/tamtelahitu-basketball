@@ -1,6 +1,7 @@
 const WA = '628170924873';
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
+const EN = document.documentElement.lang === 'en';
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 $('#menu').addEventListener('click', e => {
@@ -70,7 +71,7 @@ $$('.swatches').forEach(group => group.addEventListener('click', e => {
   img.classList.add('swap');
   group.nextElementSibling.querySelector('b').textContent = b.dataset.label;
   const order = group.closest('.meta, .split > div').querySelector('[data-order]');
-  order.href = `https://wa.me/${WA}?text=${encodeURIComponent(`Halo, saya mau pesan ${order.dataset.order} warna ${b.dataset.label}.`)}`;
+  order.href = `https://wa.me/${WA}?text=${encodeURIComponent(EN ? `Hi, I'd like to order ${order.dataset.order} in ${b.dataset.label}.` : `Halo, saya mau pesan ${order.dataset.order} warna ${b.dataset.label}.`)}`;
 }));
 
 // Perbesar foto galeri
@@ -97,14 +98,21 @@ const form = $('#daftar');
 if (form) form.addEventListener('submit', e => {
   e.preventDefault();
   const d = new FormData(form);
-  const msg = [
+  const msg = (EN ? [
+    "Hi Kak Vivi, I'd like to sign up my child for training at Tamtelahitu Basketball Academy.",
+    `Child's name: ${d.get('anak')}`,
+    `Age: ${d.get('usia')}`,
+    `Gender: ${d.get('gender')}`,
+    `Preferred location: ${d.get('lokasi')}`,
+    `Parent's name: ${d.get('ortu')}`
+  ] : [
     'Halo Kak Vivi, saya mau daftar latihan di Tamtelahitu Basketball Academy.',
     `Nama anak: ${d.get('anak')}`,
     `Usia: ${d.get('usia')} tahun`,
     `Jenis kelamin: ${d.get('gender')}`,
     `Lokasi pilihan: ${d.get('lokasi')}`,
     `Nama orang tua: ${d.get('ortu')}`
-  ].join('\n');
+  ]).join('\n');
   (window.dataLayer ||= []).push({ event: 'kirim_form_daftar' });
   location.href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
 });
@@ -131,4 +139,14 @@ if (wa) {
     wa.classList.toggle('sembunyi', terlihat.size > 0);
   });
   $$('.cta, footer, #daftar').forEach(el => pantau.observe(el));
+}
+
+// Ingat pilihan bahasa. Pengunjung yang pernah memilih bahasa lain diarahkan ke sana.
+const sw = $('.lang');
+if (sw) {
+  sw.addEventListener('click', () => { try { localStorage.setItem('bahasa', sw.hreflang); } catch (e) {} });
+  try {
+    const pilihan = localStorage.getItem('bahasa');
+    if (pilihan && pilihan !== document.documentElement.lang && !sw.hasAttribute('data-manual')) location.replace(sw.href);
+  } catch (e) {}
 }

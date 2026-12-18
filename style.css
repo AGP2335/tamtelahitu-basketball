@@ -20,7 +20,7 @@ p+p{margin-top:1rem}
 
 header{position:fixed;inset:14px 0 auto;z-index:20;padding:0 14px}
 .bar{max-width:1200px;margin:auto;display:flex;align-items:center;gap:1.25rem;padding:8px 8px 8px 12px;border-radius:var(--pill);color:#fff;background:rgba(5,19,29,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.12)}
-.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:600 1.15rem var(--display);margin-right:auto}
+.brand{display:flex;align-items:center;gap:.6rem;white-space:nowrap;text-decoration:none;font:600 1.15rem var(--display);margin-right:auto}
 .brand img{width:40px;height:40px}
 nav ul{display:flex;gap:.25rem;list-style:none}
 nav a{display:block;text-decoration:none;font-weight:500;font-size:.98rem;padding:.5rem .9rem;border-radius:var(--pill);transition:background .25s}
@@ -34,6 +34,10 @@ nav a:hover,nav a[aria-current]{background:rgba(255,255,255,.13)}
 .btn::before{content:"";position:absolute;inset:0;background:#fff;border-radius:inherit;transform:translateY(102%);transition:transform .45s var(--ease);z-index:-1}
 .btn:hover{transform:translateY(-3px);color:var(--night)}
 .btn:hover::before{transform:none}
+.lang{display:flex;padding:3px;border-radius:var(--pill);background:rgba(255,255,255,.12);text-decoration:none;font:700 .8rem/1 var(--body);letter-spacing:.04em}
+.lang b{padding:.5rem .65rem;border-radius:var(--pill);color:rgba(255,255,255,.65);transition:background .25s,color .25s}
+.lang b.on{background:#fff;color:var(--night)}
+.lang:hover b:not(.on){color:#fff}
 .btn.small{padding:.65rem 1.25rem;font-size:.95rem}
 .btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4);color:#fff}
 .btn.ghost:hover{color:var(--night)}
