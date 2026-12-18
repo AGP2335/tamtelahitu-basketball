@@ -9,7 +9,7 @@ body{font:400 1.0625rem/1.65 var(--body);color:var(--ink);background:#fff;overfl
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
 h1{font-size:clamp(3.2rem,8.5vw,7rem)}
 h2{font-size:clamp(2.2rem,5vw,4rem);margin-bottom:1.25rem}
 h3{font-size:1.45rem;margin-bottom:.35rem}
@@ -46,7 +46,8 @@ nav a:hover,nav a[aria-current]{background:rgba(255,255,255,.13)}
 section{padding:clamp(4.5rem,10vw,8.5rem) 0}
 .night{background:var(--night);color:#fff}
 .soft{background:var(--ice)}
-.lead{font-size:clamp(1.1rem,1.6vw,1.3rem);max-width:32em;opacity:.82}
+.lead{font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.6;max-width:30em;opacity:.85}
+.night .lead{opacity:.9}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,7vw,6rem);align-items:center}
 .split>*{min-width:0}
 .split.top{align-items:start}
@@ -72,7 +73,7 @@ section.bleed{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;p
 .hero .bg img{width:100%;height:100%;object-fit:cover;animation:zoom 14s var(--ease) both}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,19,29,.55),rgba(5,19,29,.35) 35%,rgba(5,19,29,.95) 88%)}
 .hero .wrap{position:relative;z-index:1}
-.hero h1{font-size:clamp(3.4rem,13.5vw,12rem);line-height:.9;letter-spacing:-.045em}
+.hero h1{font-size:clamp(3.4rem,13.5vw,12rem);line-height:.92;letter-spacing:-.035em}
 .line{display:block;overflow:hidden;padding:.04em 0 .12em;margin-bottom:-.12em}
 .line>span{display:block;animation:rise 1s var(--ease) both}
 .line+.line>span{animation-delay:.14s}
@@ -110,7 +111,7 @@ section[id]{scroll-margin-top:60px}
 .klass>div{position:relative;z-index:1;padding:clamp(1.5rem,4vw,3.5rem);max-width:36rem}
 .klass p{opacity:.85}
 .age{display:block;font:700 clamp(4rem,8vw,7rem)/.95 var(--display);letter-spacing:-.05em;color:var(--orange)}
-.age small{font-size:1.4rem;letter-spacing:0;color:#fff}
+.age small{font-size:1.4rem;letter-spacing:0;color:#fff;margin-left:.4em;word-spacing:0}
 .klass .actions{margin-top:1.5rem}
 
 .flush{overflow:hidden}
@@ -172,9 +173,11 @@ details p{padding-top:.6rem}
 .gallery button{display:block;width:100%;border:0;background:none;margin-bottom:1rem;border-radius:var(--r);overflow:hidden;cursor:zoom-in;break-inside:avoid}
 .gallery img{width:100%;transition:scale .8s var(--ease)}
 .gallery button:hover img{scale:1.07}
-dialog{margin:auto;border:0;background:transparent;max-width:min(1400px,94vw);text-align:right}
+dialog{margin:auto;border:0;padding:0;background:transparent;width:min(1400px,94vw);max-width:none;max-height:92svh;overflow:visible}
 dialog::backdrop{background:rgba(5,19,29,.93)}
-dialog img{max-height:82svh;margin:.75rem auto 0;border-radius:18px;width:auto}
+dialog img{display:block;max-width:100%;max-height:84svh;width:auto;height:auto;margin:auto;border-radius:var(--r);outline:none}
+dialog form{position:fixed;top:max(1rem,env(safe-area-inset-top));right:1rem}
+.close{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--night);font:500 1.7rem/1 var(--body);cursor:pointer}
 dialog[open]{animation:pop .4s var(--ease)}
 
 .drop{padding-top:clamp(8rem,13vw,10rem);background:radial-gradient(70% 80% at 75% 50%,#0f5b7a 0,var(--night) 70%)}
@@ -236,6 +239,9 @@ article.post .body a{color:var(--jersey);overflow-wrap:anywhere}
 @keyframes pop{from{opacity:0;scale:.9}}
 
 @media(max-width:900px){
+.filters{gap:.6rem}
+.chips{display:flex;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.chips button{flex:1 0 auto;white-space:nowrap;padding:.65rem .9rem;font-size:.9rem}
 #menu{display:block}
 header .btn.small{display:none}
 nav{display:none;position:absolute;top:66px;left:14px;right:14px;background:var(--night);color:#fff;border-radius:var(--r);padding:.9rem;border:1px solid rgba(255,255,255,.12)}
@@ -252,11 +258,12 @@ nav a{font-size:1.15rem;padding:.8rem 1rem}
 .drop .spot{order:-1;min-height:0}.spot img{max-height:330px}.drop .stats{gap:1.5rem}
 .stack,section.bleed{grid-template-columns:minmax(0,1fr)}
 .klass{min-height:560px}
-.bleed .media,.bleed.flip .media{order:0;aspect-ratio:4/5}
+.bleed .media,.bleed.flip .media{order:0;align-self:auto;width:100%;height:min(120vw,560px)}
 .bleed .media::after,.bleed.flip .media::after{background:linear-gradient(180deg,transparent 60%,var(--night))}
 .bleed .copy,.bleed.flip .copy,.bleed.top-page .copy{padding:1rem 1.25rem 4rem}
 .hero{padding-bottom:8rem}
-.wa{display:flex;position:fixed;left:1rem;right:1rem;bottom:.75rem;z-index:30;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.wa{display:inline-flex;position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:30;padding:.8rem 1.25rem;font-size:.95rem;box-shadow:0 10px 26px rgba(0,0,0,.35);transition:opacity .3s,translate .4s var(--ease),color .35s}
+.wa.sembunyi{opacity:0;pointer-events:none;translate:0 18px}
 }
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
@@ -264,3 +271,10 @@ html{scroll-behavior:auto}
 .js .r{opacity:1;translate:none}
 .reel,.marquee{overflow-x:auto}
 }
+
+/* tipografi: font judul punya spasi kata sempit */
+h1,h2,h3,.brand,.marquee,.giant,.age,.stats dd,.times time,blockquote,.career b{word-spacing:.16em}
+body{letter-spacing:.003em}
+p{text-wrap:pretty}
+.career li span{line-height:1.5}
+.posts h3{line-height:1.15}

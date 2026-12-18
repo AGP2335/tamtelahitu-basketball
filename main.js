@@ -121,3 +121,14 @@ if (q) q.addEventListener('input', () => {
   });
   $('#kosong').hidden = shown > 0;
 });
+
+// Tombol WhatsApp melayang minggir saat ajakan daftar, form, atau footer terlihat
+const wa = $('.wa');
+if (wa) {
+  const terlihat = new Set();
+  const pantau = new IntersectionObserver(list => {
+    list.forEach(e => e.isIntersecting ? terlihat.add(e.target) : terlihat.delete(e.target));
+    wa.classList.toggle('sembunyi', terlihat.size > 0);
+  });
+  $$('.cta, footer, #daftar').forEach(el => pantau.observe(el));
+}
